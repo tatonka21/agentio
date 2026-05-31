@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Agent Ecosystem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🤖 Agent Ecosystem</h1>
+                <span class="subtitle">Multi-Agent Platform</span>
+            </div>
+            <div class="header-right">
+                <div class="system-status" id="systemStatus">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Checking...</span>
+                </div>
+                <button class="btn-refresh" onclick="loadDashboard()" title="Refresh">🔄</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Agent Grid -->
+            <div class="agent-grid" id="agentGrid">
+                <!-- Agents populated by JS -->
+            </div>
+
+            <!-- Agent Panel (shown when clicking an agent) -->
+            <div class="agent-panel hidden" id="agentPanel">
+                <div class="panel-header">
+                    <button class="btn-back" onclick="closePanel()">← Back to Dashboard</button>
+                    <h2 id="panelTitle">Agent Name</h2>
+                    <span class="agent-badge" id="panelBadge">idle</span>
+                </div>
+                <div class="panel-body">
+                    <div class="panel-tabs">
+                        <button class="tab active" data-tab="chat" onclick="switchTab('chat')">💬 Chat</button>
+                        <button class="tab" data-tab="workflow" onclick="switchTab('workflow')">⚡ Workflow</button>
+                        <button class="tab" data-tab="files" onclick="switchTab('files')">📁 Files</button>
+                        <button class="tab" data-tab="outputs" onclick="switchTab('outputs')">📦 Outputs</button>
+                    </div>
+                    <div class="panel-content">
+                        <!-- Chat Tab -->
+                        <div class="tab-content active" id="tabChat">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message system">
+                                    Select an agent and start chatting!
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <div class="workflow-toggle">
+                                    <label>
+                                        <input type="checkbox" id="workflowMode">
+                                        Run as Workflow
+                                    </label>
+                                </div>
+                                <div class="input-row">
+                                    <input type="text" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()">
+                                    <button class="btn-send" onclick="sendMessage()">Send</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workflow Tab -->
+                        <div class="tab-content" id="tabWorkflow">
+                            <div id="workflowSteps">
+                                <p>Loading workflow steps...</p>
+                            </div>
+                            <button class="btn-run-all" onclick="runFullWorkflow()">▶ Run Complete Workflow</button>
+                        </div>
+
+                        <!-- Files Tab -->
+                        <div class="tab-content" id="tabFiles">
+                            <div id="filesList">
+                                <p>Loading files...</p>
+                            </div>
+                        </div>
+
+                        <!-- Outputs Tab -->
+                        <div class="tab-content" id="tabOutputs">
+                            <div id="outputsList">
+                                <p>Loading outputs...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

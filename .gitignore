@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+workspaces/**/_memory/
+workspaces/**/__pycache__/
+.env
+*.log
